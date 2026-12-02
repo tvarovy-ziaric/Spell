@@ -8,6 +8,10 @@ Dva testovacie klienty sa cez verejný server pripojili do rovnakej hry. Po výp
 
 Ten istý podpísaný build 5 prešiel párovaním na dvoch emulátoroch Androidu 15. Hosť prečítal QR kód z displeja zakladateľa. Na oboch sa zobrazilo pripravené ihrisko, 100/100 HP a čakanie na kalibráciu. Po ukončení hry dorazila diagnostika z oboch. V aplikácii prešlo aj uloženie pravidiel, výber z histórie a odhlásenie zakladateľa.
 
+## Ručne kreslené terčíky
+
+Pred zapnutím kamery možno vybrať ručné terčíky s čiernym štvorcom 16 × 16 cm alebo pôvodnú tlačenú sadu. Ručná sada je predvolená. Na oboch telefónoch vyberte rovnakú sadu. Pri odmietnutí spoločného rámca diagnostika zobrazí odhadnutý vodorovný rozostup a výšku B voči A. Na dodaných fotografiách sa potvrdili oba vzory. Presnosť ich polôh čaká na opakovanie skúšky na ihrisku.
+
 ## Grafika a diagnostika
 
 V Unity prešla výmena vykresľovačov Fireballu aj tém terčíkov Inferno a Necro. Pri nedôveryhodnom sledovaní sa dekorácia skryje. Samostatné skúšky overili zameriavač, terénnu sieť, stratu opory, syntetické merania GNSS a prevod výšky do Bpv.
@@ -18,4 +22,4 @@ V Unity prešla výmena vykresľovačov Fireballu aj tém terčíkov Inferno a N
 
 ## Posledné APK
 
-**0.2.0-dev · build 5**. Pripravená diagnostika pre skúšku na dvoch fyzických telefónoch. Presnosť, odozva na ihrisku a prijatie M2 čakajú na odmeranie a rozhodnutie vlastníka.
+**0.2.1-dev · build 6**. Ručné terčíky 16 cm sú pripravené na opakovanie skúšky na dvoch fyzických telefónoch. M2 zostáva otvorený.

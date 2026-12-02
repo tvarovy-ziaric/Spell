@@ -1,5 +1,16 @@
 # Changelog APK
 
+## 0.2.1-dev · build 6
+
+- **Dátum vydania** 2026-12-02
+- **Zdrojový commit** `d8a07c09bed002513d0e9df731f52f9686a1cb55`
+- **APK** `Spell-0.2.1-dev-6.apk`
+- **SHA-256** `9fd92fd9b0a6bcb8b86723c3a4e9af021de46ff9994f465994423b1d4474b994`
+- **Zmeny** Ručne kreslené terčíky A a B používajú skutočnú veľkosť čierneho štvorca 16 cm. Pred zapnutím kamery možno vybrať aj pôvodné PDF. Pri nezhode aplikácia ukáže rozostup a výškový rozdiel.
+- **Overené** Na fotografiách sa potvrdila identita ručných značiek A a B. Obe nové predlohy získali skóre ARCore 100/100. Prešlo 43 kontrol v Unity vrátane rozmerov oboch sád, 26 kontrol kalibrácie a regresné skúšky ihriska. Skontrolované boli aj identifikátor a verzia v manifeste APK.
+
+- **Skúška nainštalovaného APK** Na čistom emulátore Androidu 15 bola predvolená ručná sada. Prepnutie na tlačenú sadu, jej zachovanie po opätovnom spustení aj návrat na ručnú sadu prešli. Priamo v podpísanom APK sa bajtovo overili obe databázy ARCore. Priestorovú presnosť ručných terčíkov treba zmerať na fyzických telefónoch.
+
 ## 0.2.0-dev · build 5
 
 - **Dátum vydania** 2026-11-27
