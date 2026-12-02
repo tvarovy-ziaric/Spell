@@ -16,6 +16,10 @@ Pred zapnutím kamery možno vybrať ručné terčíky s čiernym štvorcom 16 �
 
 Tlačidlo na spustenie AR kamery je na úvodnej obrazovke. Aplikácia žiada povolenie ku kamere samostatne. Ak Android ďalšiu otázku zablokoval, tlačidlo otvorí nastavenia aplikácie. Prístup k polohe si hráč môže zapnúť po zobrazení obrazu.
 
+Na čistej inštalácii buildu 7 na emulátore Androidu 15 sa zobrazila systémová žiadosť o kameru aj s vypnutou polohou. Súkromný server dostal prvý záznam s modelom a verziou telefónu už z úvodnej obrazovky. Pri dvoch zamietnutiach vedela podpora sledovať opakovanú žiadosť, otvorenie nastavení Spell, udelenie povolenia aj hlásenie o chýbajúcej službe ARCore. Pri skúške obrazu po nainštalovaní služby natívne AR spadlo pred prvou snímkou. Emulátor používal x86_64 a Spell knižnice ARM64. Živý obraz tohto buildu treba overiť na fyzickom telefóne.
+
+Po výpadku siete a vynútenom ukončení aplikácie dorazili pri opätovnom pripojení oba skúšobné pokusy. Server ich priradil k správnej inštalácii.
+
 Podpora vie za posledných sedem dní vyhľadať krok, pri ktorom sa každý telefón zastavil. Zaznamenáva sa aj pokus pred načítaním QR alebo vstupom do hry. Tento záznam obsahuje stavy kamery, terčíkov a spojenia. Súradnice ani snímky kamery sa doň neukladajú.
 
 ## Grafika a diagnostika
@@ -28,4 +32,4 @@ V Unity prešla výmena vykresľovačov Fireballu aj tém terčíkov Inferno a N
 
 ## Posledné APK
 
-**0.2.1-dev · build 6**. Ručné terčíky 16 cm sú pripravené na opakovanie skúšky na dvoch fyzických telefónoch. M2 zostáva otvorený.
+**0.2.2-dev · build 7**. Diagnostická verzia pre skúšku kamery na druhom telefóne. Podpora dohľadá stav oboch telefónov podľa času pokusu. M2 čaká na spoločnú fyzickú skúšku.

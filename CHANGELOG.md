@@ -1,5 +1,16 @@
 # Changelog APK
 
+## 0.2.2-dev · build 7
+
+- **Dátum vydania** 2026-12-02
+- **Zdrojový commit** `e96256cb643be6a63d83d007108af705022653c3`
+- **APK** `Spell-0.2.2-dev-7.apk`
+- **SHA-256** `853f86a99b9ec5a2e1e072aa754e3b769a651480259916a1cb942456e7f774b3`
+- **Zmeny** Samostatná žiadosť o kameru a otvorenie povolení Spell. Súkromný záznam každého telefónu zachytí aj pokusy pred párovaním a neúspešný štart kamery.
+- **Overené** Prešli regresie povolení a obrazových snímok, obnovy lokálnej fronty, serverového príjmu pred QR, oboch hráčskych rolí a 43 kontrol Unity. Skontrolované boli aj identifikátor a verzia v manifeste APK.
+- **Bez siete** Po ukončení a opätovnom spustení Spell server spätne prijal oba pokusy po návrate internetu. Novú inštaláciu rozlíšil od predchádzajúcej.
+- **Na emulátore Androidu 15** Podpísané APK zobrazilo žiadosť o kameru pri vypnutej polohe. Po dvoch zamietnutiach otvorilo nastavenia a po návrate rozpoznalo povolenie. Server zaznamenal postup pred QR aj chýbajúcu službu ARCore. Pri pokuse o živý obraz po inštalácii x86_64 služby natívne AR spadlo pred prvou snímkou. Skúška obrazu na fyzickom ARM64 telefóne zostáva otvorená.
+
 ## 0.2.1-dev · build 6
 
 - **Dátum vydania** 2026-12-02
