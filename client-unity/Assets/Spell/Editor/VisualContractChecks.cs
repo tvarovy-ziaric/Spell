@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using Spell.Client.Visuals;
+using Spell.Client.Preflight;
 using Spell.Geometry;
 using UnityEngine;
 using V3 = System.Numerics.Vector3;
@@ -34,6 +35,21 @@ namespace Spell.Editor
         public static void Run()
         {
             passed=0;
+            foreach (bool printed in new[] { false, true })
+            {
+                var library = BoardCalibration.LoadLibrary(printed);
+                Check(library != null && library.count == 2, "two boards in each selected physical set");
+                for (int i = 0; i < library.count; i++)
+                {
+                    var board = library[i];
+                    Check(BoardCalibration.BoardId(printed, board.name) == i && BoardCalibration.BoardId(!printed, board.name) < 0,
+                        "marker identity is exclusive to its physical set");
+                    // The hand reference adds one white cell on each side of its 8-cell black square.
+                    float blackWidth = board.width * (printed ? 272f / 640f : 8f / 10f);
+                    Check(board.specifySize && Mathf.Abs(blackWidth - (printed ? .068f : .16f)) < .00001f,
+                        "physical size of the black square in the selected database");
+                }
+            }
             var tracking=new Tracking();
             var origin=new Pose(new Vector3(1,2,3),Quaternion.Euler(12,27,35));
             var budget=new VisualBudget(true);
