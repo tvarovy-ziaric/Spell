@@ -1,10 +1,11 @@
 # Spell na dvoch telefónoch
 
-Cieľom prvej skúšky je zistiť, či obaja vidíte tú istú virtuálnu guľu na tom istom mieste a či tam po chôdzi a otočení zostane. Na prvý pokus stačia dva podporované telefóny s rovnakým APK, dva vytlačené listy, meter, stopky a ceruzka.
+Cieľom prvej skúšky je zistiť, či obaja vidíte tú istú virtuálnu guľu na tom istom mieste a či tam po chôdzi a otočení zostane. Na prvý pokus stačia dva podporované telefóny s rovnakým APK, dva ručne kreslené alebo vytlačené terčíky, meter, stopky a ceruzka.
 
 ### 1. Pripravte miesto
 
-- Stiahnite a vytlačte [obe strany PDF s terčíkmi](M2-terciky.pdf) na papier A4, pri mierke **100 % / skutočná veľkosť**. Pravítkom overte dĺžku úsečky **100 mm** a celú štvorcovú vzorku **160 × 160 mm** vrátane sivého okraja. Toto sú kalibračné dosky. Párovací QR kód zobrazí prvý telefón až pri založení hry.
+- **Ručné terčíky:** oba čierne štvorce majú 160 × 160 mm od vonkajšej hrany po vonkajšiu hranu. Vnútri každého je jeho vlastný vzor A alebo B. Okolo má byť svetlý pás široký približne jednu bunku. Dosky už nakreslené v tejto veľkosti môžete použiť priamo.
+- **Tlačená sada:** stiahnite a vytlačte [obe strany PDF s terčíkmi](M2-terciky.pdf) na papier A4, pri mierke **100 % / skutočná veľkosť**. Pravítkom overte dĺžku úsečky **100 mm** a celú štvorcovú vzorku **160 × 160 mm** vrátane sivého okraja. Toto sú kalibračné dosky. Párovací QR kód zobrazí prvý telefón až pri založení hry.
 - Na rovnom prehľadnom mieste upevnite dosky zvislo, označením nahor. Stredy majú byť v rovnakej výške, presne **1,50 m od seba**. Tento rozmer patrí ku geometrii skúšobného APK. Počas skúšky doskami nehýbte. Na tyčke si označte miesto 25 cm **nad stredom spojnice** dosiek. Tam očakávate stred kontrolnej gule.
 - Ak chcete aj číselné porovnanie telefónov, vopred vyznačte tri miesta P1, P2 a P3, ktoré neležia na jednej priamke. Pri každom nastavte zarážku pre zadnú kameru vo fixnej výške. Zaznačte si aj smer, ktorým má kamera pri porovnaní mieriť. Miesta sú samostatné, mimo dosiek. Na prvú skúšku ich umiestnite tak, aby od nich bolo vidno terčíky.
 - Účel snímok a kto ich bude vidieť si dohodnite s oboma testermi. Presné polohy a záznamy uschovajte súkromne.
@@ -15,7 +16,7 @@ Na prvom stlačte **Vytvoriť hru**. Na druhom stlačte **Naskenovať QR kód** 
 
 ### 3. Nezávisle nakalibrujte každý telefón
 
-Na každom stlačte **Skontrolovať senzory**, povoľte kameru a presnú polohu a spustite stopky. Postavte sa pred dosky na samostatné pozorovacie miesto, odkiaľ vidíte obe. Každým telefónom zamerajte A aj B v priebehu **12 sekúnd**. Pri prijatí spoločného rámca si zapíšte čas od začiatku pokusu. Pri neúspechu zapíšte „nepodarilo sa“, čas a hlásenie.
+Na každom pred zapnutím kamery vyberte rovnakú sadu. **Ručné · čierny štvorec 16 cm** je predvolená voľba. Pre pôvodné PDF vyberte **Tlačené PDF · celý vzor 16 cm**. Potom stlačte **Skontrolovať senzory**, povoľte kameru a presnú polohu a spustite stopky. Postavte sa pred dosky na samostatné pozorovacie miesto, odkiaľ vidíte obe. Každým telefónom zamerajte A aj B v priebehu **12 sekúnd**. Pri prijatí spoločného rámca si zapíšte čas od začiatku pokusu. Pri neúspechu zapíšte „nepodarilo sa“, čas a hlásenie. Ak telefón vidí obe značky a ich polohy nesedia, odfoťte zobrazený vodorovný rozostup aj výšku B voči A.
 
 Stlačte **Zobraziť kameru**. Pozrite, či na oboch displejoch leží stred gule pri značke 25 cm nad spojnicou. Urobte snímku z každého telefónu. Cez **Zobraziť diagnostiku → Nastavenia grafiky → Terčíky** vyberte **Inferno** alebo **Necro** a vráťte sa do kamery. Vyskúšajte obe témy. Zapíšte, či dekorácie sedia na terčíkoch a čo sa stane, keď kameru odvrátite alebo terčík zakryjete.
 

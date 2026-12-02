@@ -47,11 +47,22 @@ namespace Spell.Client.Preflight
             hasNewFrame = true;
         }
 
-        public void Begin(GameObject origin)
+        bool printedBoards;
+
+        public static XRReferenceImageLibrary LoadLibrary(bool printed) =>
+            Resources.Load<XRReferenceImageLibrary>(printed ? "SpellBoards" : "SpellHandBoards");
+
+        public static int BoardId(bool printed, string name) => printed
+            ? name switch { "board-0" => 0, "board-1" => 1, _ => -1 }
+            : name switch { "hand-0" => 0, "hand-1" => 1, _ => -1 };
+
+        public void Begin(GameObject origin, bool printed)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
             online = GetComponent<OnlineArenaDownload>();
-            var library = Resources.Load<XRReferenceImageLibrary>("SpellBoards");
+            printedBoards = printed;
+            // Both sets share the inner pattern. Activate just one physical scale per session.
+            var library = LoadLibrary(printed);
             var provider = XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>();
             if (library == null || library.count != 2 || provider == null)
             {
@@ -100,7 +111,7 @@ namespace Spell.Client.Preflight
             bool observed = false;
             foreach (var image in images.trackables)
             {
-                int id = image.referenceImage.name switch { "board-0" => 0, "board-1" => 1, _ => -1 };
+                int id = BoardId(printedBoards, image.referenceImage.name);
                 if (id < 0 || image.trackingState != TrackingState.Tracking || image.nativePtr == IntPtr.Zero) continue;
                 NativeImage native = Marshal.PtrToStructure<NativeImage>(image.nativePtr);
                 if (native.version != 1 || native.imageTrackable == IntPtr.Zero) continue;
@@ -134,7 +145,14 @@ namespace Spell.Client.Preflight
                 midpoint.transform.position = new XrVector(point.X, point.Y, point.Z);
                 Status = $"Miestny rámec z dvoch terčíkov. Odchýlka zhody terčíkov {fit.MaxResidualMeters:F3} m. Kontrolný bod je 25 cm nad ich stredom.";
             }
-            else Status = "Polohy terčíkov nesedia. Skontroluj osadenie voči rozmerom ihriska.";
+            else
+            {
+                var delta = centres[1] - centres[0];
+                float observedSpan = new Vector2(delta.X, delta.Z).magnitude;
+                float expectedSpan = new Vector2(referenceB.X, referenceB.Z).magnitude;
+                Status = $"Kalibrácia čaká. Vodorovný rozostup A–B {observedSpan:F2} m (očakávaný {expectedSpan:F2} m). " +
+                    $"Výška B voči A {delta.Y:+0.00;-0.00;0.00} m (očakávaná {referenceB.Y:F2} m).";
+            }
         }
 #endif
 

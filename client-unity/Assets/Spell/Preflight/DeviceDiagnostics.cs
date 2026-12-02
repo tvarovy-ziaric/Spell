@@ -44,8 +44,28 @@ namespace Spell.Client.Preflight
         int pendingPermissions;
 #endif
 
+        const string BoardPreference = "Spell.PrintedBoards";
+        static readonly string[] BoardChoices = { "Ručné · čierny štvorec 16 cm", "Tlačené PDF · celý vzor 16 cm" };
+        bool printedBoards;
+
+        public void DrawBoardChoice(GUIStyle label)
+        {
+            if (Running)
+            {
+                GUILayout.Label(BoardChoices[printedBoards ? 1 : 0], label);
+                return;
+            }
+            GUILayout.Label("Kalibračné terčíky", label);
+            bool selected = GUILayout.SelectionGrid(printedBoards ? 1 : 0, BoardChoices, 1, GUILayout.MinHeight(76)) == 1;
+            if (selected == printedBoards) return;
+            printedBoards = selected;
+            PlayerPrefs.SetInt(BoardPreference, selected ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
         void Awake()
         {
+            printedBoards = PlayerPrefs.GetInt(BoardPreference, 0) == 1;
             var rig = new GameObject("Lokálny priestor kamery");
             trackingOrigin = rig;
             rig.SetActive(false);
@@ -133,7 +153,7 @@ namespace Spell.Client.Preflight
             gameObject.AddComponent<ARSession>();
             sink = GetComponent<Spell.Client.Diagnostics.DiagnosticsUpload>()?.Sink;
             boards = gameObject.AddComponent<BoardCalibration>();
-            boards.Begin(trackingOrigin);
+            boards.Begin(trackingOrigin, printedBoards);
             gnss = new AndroidJavaClass("site.arnavigator.spell.GnssProbe");
             StartLocation();
             Application.onBeforeRender += UpdateViewPose;
