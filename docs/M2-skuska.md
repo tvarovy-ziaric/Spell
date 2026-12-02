@@ -2,6 +2,10 @@
 
 Cieľom prvej skúšky je zistiť, či obaja vidíte tú istú virtuálnu guľu na tom istom mieste a či tam po chôdzi a otočení zostane. Na prvý pokus stačia dva podporované telefóny s rovnakým APK, dva ručne kreslené alebo vytlačené terčíky, meter, stopky a ceruzka.
 
+### Ak sa na jednom telefóne neotvorí kamera
+
+Na oboch telefónoch otvorte rovnakú novú verziu Spell. Na problémovom telefóne ťuknite na **Spustiť AR kameru**. V systémovom okne povoľte fotoaparát počas používania aplikácie. Ak uvidíte **Otvoriť povolenia aplikácie**, otvorte **Povolenia → Fotoaparát**, povoľte ho a vráťte sa do Spell. Tento pokus môžete spraviť ešte pred párovaním. Na jeho dohľadanie stačí oznámiť približný čas pokusu. Ak skúšate bez internetu, do 48 hodín znova otvorte Spell s pripojením.
+
 ### 1. Pripravte miesto
 
 - **Ručné terčíky:** oba čierne štvorce majú 160 × 160 mm od vonkajšej hrany po vonkajšiu hranu. Vnútri každého je jeho vlastný vzor A alebo B. Okolo má byť svetlý pás široký približne jednu bunku. Dosky už nakreslené v tejto veľkosti môžete použiť priamo.
@@ -22,7 +26,7 @@ Stlačte **Zobraziť kameru**. Pozrite, či na oboch displejoch leží stred gul
 
 ### 4. Prejdite, otočte sa a vráťte
 
-Postupne priložte zadnú kameru prvého aj druhého telefónu na rovnakú zarážku P1, do rovnakej výšky a smeru. Každý si odfoťte riadok **M2 · spoločný rámec (X, Y, Z)** a riadok s GNSS. Zapíšte čísla ku konkrétnemu telefónu, pokusu a bodu. Riadok „Lokálna poloha“ používa vlastný počiatok každého telefónu. Pre porovnanie potrebujete hodnoty zo spoločného rámca.
+Postupne priložte zadnú kameru prvého aj druhého telefónu na rovnakú zarážku P1, do rovnakej výšky a smeru. Pri meraní presnosti si z riadkov **M2 · spoločný rámec (X, Y, Z)** a GNSS zapíšte hodnoty ku konkrétnemu telefónu, pokusu a bodu. Tieto súradnice zostávajú v telefóne. Riadok „Lokálna poloha“ používa vlastný počiatok každého telefónu. Pre porovnanie potrebujete hodnoty zo spoločného rámca.
 
 Zopakujte na P2 a P3. Prejdite niekoľko krokov, zastavte, otočte kameru od dosiek a vráťte sa k nim. Nový okruh zapíšte pod novým označením pokusu alebo samostatnej série. Sledujte správu o strate a obnovení opory, viditeľnosť gule a prípadný skok pri opätovnom nájdení. Ak rámec chýba, zapíšte „nedostupný“. Zvlášť si poznačte úsek s nepravidelným GPS a vek posledného fixu. Pri chôdzi kontrolujte okolie, zatiaľ čo druhý človek sleduje trasu.
 
