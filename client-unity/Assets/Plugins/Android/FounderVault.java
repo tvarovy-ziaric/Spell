@@ -53,13 +53,28 @@ public final class FounderVault {
         if (!editor.commit()) throw new java.io.IOException("Founder vault write failed.");
     }
     public static synchronized String identity(Context c) throws Exception {
-        String secret = read(c, "device");
+        return installationSecret(c, "device");
+    }
+    public static synchronized String supportIdentity(Context c) throws Exception {
+        return installationSecret(c, "support-v1");
+    }
+    /** Unity StreamingAssets are APK assets on Android, including during an offline launch. */
+    public static String supportEventCodes(Context c) throws java.io.IOException {
+        StringBuilder text = new StringBuilder();
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(
+                c.getAssets().open("support-events-v1.txt"), StandardCharsets.US_ASCII))) {
+            for (String line; (line = reader.readLine()) != null;) text.append(line).append('\n');
+        }
+        return text.toString();
+    }
+    private static String installationSecret(Context c, String field) throws Exception {
+        String secret = read(c, field);
         if (!secret.isEmpty()) return secret;
         byte[] bytes = new byte[32];
         new SecureRandom().nextBytes(bytes);
         StringBuilder result = new StringBuilder(64);
         for (byte b : bytes) result.append(String.format(java.util.Locale.ROOT, "%02x", b & 255));
-        write(c, "device", result.toString());
+        write(c, field, result.toString());
         return result.toString();
     }
     public static synchronized String grant(Context c) throws Exception { return read(c, "grant"); }

@@ -36,6 +36,7 @@ var admin = adminDb != null && !string.IsNullOrEmpty(adminConfig.PasswordHash)
 builder.Services.AddDataProtection();
 var app = builder.Build();
 app.MapDiagnosticBatches(spellPostgres);
+app.MapSupportDiagnostics(adminDb);
 app.UseWebSockets();
 app.UseRateLimiter();
 app.Use(async (ctx, next) =>
@@ -52,6 +53,7 @@ object Describe(Admission player)
 {
     var seat = player.Seat;
     return new { seat, survey = fieldSurvey, arenaRevision = DuelLobby.ArenaRevision, arenaSha256 = arena.Digest,
+        supportRoom = player.SupportRoom,
         diagnosticPermit = DiagnosticBatches.Permit(app, spellPostgres, seat.Token),
         preset = player.PresetId, rulesVersion = 1, rules = player.Rules,
         arenaPath = "/v1/arena", socketPath = "/v1/events" };

@@ -4,7 +4,7 @@ Projekt otvára Unity 6000.3.29f1 s Android Build Support, Android SDK & NDK Too
 
 Úvodná scéna `Assets/Spell/Preflight.unity` obsahuje aj kontrolu lokálneho skúšobného ihriska. Editor aj Android načítavajú ten istý súbor z `contracts/fixtures`. Pri zostavení ho Unity vloží priamo do APK s očakávaným kontrolným súčtom.
 
-Na podporovanom telefóne tlačidlo **Skontrolovať senzory** spustí diagnostiku ARCore a vyžiada prístup ku kamere a polohe. Obraz kamery, relatívny pohyb od ARCore, pôvodné časy snímok a skutočné GNSS merania slúžia na miestnu kontrolu. Počítadlo odhadov sleduje samostatný takt približne 10 Hz. Kalibráciu ihriska oboma hráčmi a meranie priestorovej zhody preverí ďalší míľnik.
+Tlačidlo **Spustiť AR kameru** vyžiada oprávnenie na kameru, ak ho Android ešte neudelil. Pri zablokovanom oprávnení ponúkne otvorenie nastavení Spell. Voliteľnú presnú polohu zapína hráč samostatne po spustení kamery. Prevádzkovateľ môže na serveri podľa času alebo kódu telefónu dohľadať priebeh štartu, párovania a kalibrácie aj pri nedokončenej hre. Obraz kamery, relatívny pohyb od ARCore, pôvodné časy snímok a skutočné GNSS merania slúžia na miestnu kontrolu. Počítadlo odhadov sleduje samostatný takt približne 10 Hz. Kalibráciu ihriska oboma hráčmi a meranie priestorovej zhody preverí ďalší míľnik.
 
 ## Lokálny build na vývojovom počítači
 

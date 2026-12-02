@@ -8,6 +8,7 @@
     <PackageReference Include="Npgsql" Version="10.0.2" />
     <InternalsVisibleTo Include="Spell.Checks" />
     <ProjectReference Include="../shared/geometry/Spell.Geometry.csproj" />
+    <EmbeddedResource Include="../contracts/support-events-v1.txt" LogicalName="Spell.SupportEventsV1" />
     <PackageReference Include="Google.Protobuf" Version="3.36.2" />
     <PackageReference Include="QRCoder" Version="1.9.0" />
     <PackageReference Include="Grpc.Tools" Version="2.85.0" PrivateAssets="all" />

@@ -127,7 +127,7 @@ public final class InvitationScanActivity extends Activity implements SurfaceHol
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] outcomes) {
         super.onRequestPermissionsResult(code, names, outcomes);
         if (code != CAMERA_PERMISSION) return;
-        if (!cameraAllowed()) complete("!Pre skenovanie povoľ prístup ku kamere.");
+        if (!cameraAllowed()) complete("!camera_permission");
         else tryOpen();
     }
     @Override public void onResume() { super.onResume(); resumed = true; openAttempts = 0; tryOpen(); }

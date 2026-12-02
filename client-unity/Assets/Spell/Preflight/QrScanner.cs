@@ -52,6 +52,11 @@ namespace Spell.Client.Preflight
             request = null;
             decoded = failed = null;
             if (response.StartsWith("+", StringComparison.Ordinal)) success?.Invoke(response.Substring(1));
+            else if (response == "!camera_permission")
+            {
+                GetComponent<SupportTrace>()?.Record("qr_camera_denied");
+                error?.Invoke("Pre skenovanie povoľ prístup ku kamere.");
+            }
             else error?.Invoke(response.StartsWith("!", StringComparison.Ordinal) ? response.Substring(1) : null);
         }
 

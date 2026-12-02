@@ -31,6 +31,8 @@ namespace Spell.Editor
             ArenaPreflight.Load(File.ReadAllBytes(content), File.ReadAllText(checksum).Trim());
             context.AddAdditionalPathToStreamingAssets(content, "fixture/hill.bytes");
             context.AddAdditionalPathToStreamingAssets(checksum, "fixture/hill.sha256");
+            string supportCodes = Path.GetFullPath(Path.Combine(fixture, "../support-events-v1.txt"));
+            context.AddAdditionalPathToStreamingAssets(supportCodes, "support-events-v1.txt");
         }
 
         public void OnPostGenerateGradleAndroidProject(string libraryPath)

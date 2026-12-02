@@ -16,6 +16,10 @@ Hráči používajú server nastavený v aplikácii. Prvý hráč vytvorí hru a
 5. Web sprístupni cez **Cloudflare Tunnel** na **https://spell.arnavigator.site**. Po publikovaní na tejto verejnej adrese over zobrazenie očakávanej verzie.
 6. Na úvodnej stránke udržuj stručný opis aktuálneho stavu Spell. Uveď, čo už funguje, čo bolo skutočne odskúšané a čo ešte čaká na overenie. Skontroluj a aktualizuj ho pri každom APK aj pri zmene výsledku skúšky alebo míľnika medzi buildmi.
 
+## Diagnostika testov na dvoch telefónoch
+
+Pri nahlásenej poruche najskôr prečítaj súkromný serverový žurnál pre čas pokusu. Skontroluj zvlášť rolu a posledný dosiahnutý krok oboch telefónov, vrátane pokusov pred pripojením do hry. Na dohľadanie slúži čas, spoločná relácia alebo krátky kód inštalácie. Ak chýba sieť, čakajúce udalosti prídu pri ďalšom otvorení s internetom. Žurnál zachytáva základné stavy bez obrazu kamery a bez polôh. Do verejného changelogu patria iba súhrnné výsledky.
+
 ## Samostatná práca
 
 7. Trvalé dohody vlastníka o práci na Spell zapisuj sem a ulož do hlavnej vetvy repozitára. Nové vlákno musí vedieť nadviazať podľa obsahu repozitára.
