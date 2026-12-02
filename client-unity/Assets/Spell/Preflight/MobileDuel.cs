@@ -17,6 +17,8 @@ namespace Spell.Client.Preflight
     {
         OnlineArenaDownload online;
         DeviceDiagnostics device;
+        SupportTrace support;
+        bool? reportedSocketUp;
         DuelVisuals visuals;
         ClientWebSocket socket;
         CancellationTokenSource lifetime;
@@ -51,6 +53,7 @@ namespace Spell.Client.Preflight
 
         void Start()
         {
+            support = GetComponent<SupportTrace>();
             online = GetComponent<OnlineArenaDownload>();
             journal = GetComponent<DiagnosticsUpload>();
             device = GetComponent<DeviceDiagnostics>();
@@ -65,6 +68,7 @@ namespace Spell.Client.Preflight
             {
                 StopSocket();
                 seat = next;
+                reportedSocketUp = null;
                 command = 0;
                 recentImpacts.Clear(); impactOrder.Clear();
                 loggedImpact = 0;
@@ -168,6 +172,8 @@ namespace Spell.Client.Preflight
                 run.CancelAfter(TimeSpan.FromSeconds(10));
                 await ws.ConnectAsync(new Uri("wss://spell.arnavigator.site/v1/events"), run.Token);
                 run.CancelAfter(Timeout.Infinite);
+                if (ws != socket) return;
+                ReportSocket(true);
                 journal?.Events?.Event(PilotEvent.Connection, 1);
                 lastReceipt = Time.realtimeSinceStartupAsDouble;
                 var bytes = new byte[65536];
@@ -208,6 +214,9 @@ namespace Spell.Client.Preflight
             {
                 lastPhase = (int)value.Phase;
                 journal?.Events?.Event(PilotEvent.Phase, lastPhase);
+                if (value.Phase == Phase.Preparing) support?.Record("duel_preparing");
+                else if (value.Phase == Phase.Playing) support?.Record("duel_playing");
+                else if (value.Phase == Phase.Paused) support?.Record("duel_paused");
             }
             if (value.Combat?.Version == 1)
             {
@@ -255,12 +264,23 @@ namespace Spell.Client.Preflight
                 if (impact.Result != "interrupted" && combat.GameUs - impact.GameUs <= 300000) visuals.ConfirmImpact(impact.Id,ToView(impact.Position),now);
             }
         }
+        void ReportSocket(bool connected)
+        {
+            if (reportedSocketUp == connected) return;
+            reportedSocketUp = connected;
+            support?.Record(connected ? "socket_up" : "socket_down");
+        }
+
         void StopSocket()
         {
             opponent.Reset();
             nextPing = 0;
             var old = socket;
-            if (old != null) journal?.Events?.Event(PilotEvent.Connection, 0);
+            if (old != null)
+            {
+                if (online != null && online.SeatToken == seat) ReportSocket(false);
+                journal?.Events?.Event(PilotEvent.Connection, 0);
+            }
             socket = null;
             lifetime?.Cancel();
             lifetime = null;

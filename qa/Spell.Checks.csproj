@@ -10,8 +10,10 @@
     <Compile Include="../client-unity/Assets/Spell/Preflight/RemoteSeatReader.cs" Link="Client/RemoteSeatReader.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/ArenaPreflight.cs" Link="Client/ArenaPreflight.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/PilotJournal.cs" Link="Client/PilotJournal.cs" />
+    <Compile Include="../client-unity/Assets/Spell/Preflight/SupportQueue.cs" Link="Client/SupportQueue.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/PilotTape.cs" Link="Client/PilotTape.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/PoseTimeline.cs" Link="Client/PoseTimeline.cs" />
+    <Compile Include="../client-unity/Assets/Spell/Preflight/DeviceDiagnostics.cs" Link="Client/CameraReadiness.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/ParticipantObservations.cs" Link="Client/ParticipantObservations.cs" />
     <Compile Include="../client-unity/Assets/Spell/Preflight/OnlineArenaDownload.cs" Link="Client/GuestInvite.cs" />
   </ItemGroup>

@@ -84,6 +84,7 @@ namespace Spell.Client.Preflight
         {
             public Seat seat = null;
             public string diagnosticPermit;
+            public string supportRoom;
             public Spell.Client.Visuals.ArenaRegistration.Survey survey;
             public int arenaRevision = 0;
             public string arenaSha256 = "";
@@ -139,6 +140,7 @@ namespace Spell.Client.Preflight
 
         static readonly Uri Server = new Uri(GuestInvite.ServerOrigin);
         QrScanner scanner;
+        SupportTrace support;
         FounderAdmin admin;
         Texture2D qr;
         Ticket ticket;
@@ -160,6 +162,7 @@ namespace Spell.Client.Preflight
         Spell.Client.Diagnostics.DiagnosticsUpload journal;
         void Awake()
         {
+            support = GetComponent<SupportTrace>();
             scanner = gameObject.AddComponent<QrScanner>();
             journal = gameObject.AddComponent<Spell.Client.Diagnostics.DiagnosticsUpload>();
             gameObject.AddComponent<MobileDuel>();
@@ -226,10 +229,18 @@ namespace Spell.Client.Preflight
                 retry = Job.None;
                 status = "";
                 scanning = true;
-                scanner.Scan(Decoded, error => { scanning = false; status = error ?? ""; });
+                support?.Record("qr_scan");
+                scanner.Scan(Decoded, error =>
+                {
+                    scanning = false;
+                    status = error ?? "";
+                    support?.Record(error == null ? "qr_cancel" : "qr_failed");
+                });
             }
             else if (job != Job.None)
             {
+                if (job == Job.Create) support?.Record("host_create");
+                if (job == Job.Join) support?.Record("guest_join");
                 busy = true;
                 retry = job;
                 StartCoroutine(Run(job));
@@ -246,6 +257,7 @@ namespace Spell.Client.Preflight
             scanning = false;
             if (!GuestInvite.TryParse(GuestInvite.ServerOrigin, payload, out _, out var scanned))
             {
+                support?.Record("qr_invalid");
                 status = "Tento QR kód nepatrí do hry Spell. Naskenuj kód z telefónu prvého hráča.";
                 return;
             }
@@ -271,8 +283,8 @@ namespace Spell.Client.Preflight
                             if (!work.MoveNext()) break;
                             wait = work.Current;
                         }
-                        catch (OutOfMemoryException) { status = "Na načítanie ihriska chýba pamäť."; break; }
-                        catch (Exception) { status = "Príprava hry zlyhala. Skús to znova."; break; }
+                        catch (OutOfMemoryException) { support?.Record("request_failed"); status = "Na načítanie ihriska chýba pamäť."; break; }
+                        catch (Exception) { support?.Record("request_failed"); status = "Príprava hry zlyhala. Skús to znova."; break; }
                         yield return wait;
                     }
                 }
@@ -340,13 +352,17 @@ namespace Spell.Client.Preflight
                     if (!GuestInvite.SupportsSeat(host ? "founder" : "guest", reply?.seat?.role, reply?.seat?.token,
                         reply?.arenaRevision ?? 0, reply?.preset, reply?.arenaSha256, reply?.arenaPath))
                     {
+                        support?.Record("request_failed");
                         status = "Server vrátil nepodporované údaje hry.";
                         yield break;
                     }
                     if (host) SetQr(created.invitation);
                     ticket = reply;
+                    support?.SetSeat(reply.supportRoom, reply.seat.role);
+                    support?.Record("seat_received");
                     journal.Begin(reply.diagnosticPermit);
                     paired = !host;
+                    if (paired) support?.Record("peer_paired");
                     code = joinAttempt = null;
                     nextPoll = Time.unscaledTime;
                 }
@@ -368,11 +384,13 @@ namespace Spell.Client.Preflight
                 try { Arena = ArenaPreflight.Load(arenaBody.Bytes(), ticket.arenaSha256); }
                 catch (InvalidDataException)
                 {
+                    support?.Record("arena_invalid");
                     status = "Ihrisko neprešlo kontrolou obsahu alebo platnosti dát.";
                     yield break;
                 }
                 Registration = ticket.survey == null ? Spell.Client.Visuals.ArenaRegistration.ForArena(Arena) :
                     Spell.Client.Visuals.ArenaRegistration.FromSurvey(Arena,ticket.survey);
+                support?.Record("arena_ready");
                 status = $"Ihrisko je v pamäti telefónu. Mriežka {Arena.Width} × {Arena.Height}.";
                 retry = Job.None;
             }
@@ -407,6 +425,7 @@ namespace Spell.Client.Preflight
                 if (request.result != UnityWebRequest.Result.Success || body.Rejected) yield break;
                 var state = JsonUtility.FromJson<Pairing>(Encoding.UTF8.GetString(body.Bytes()));
                 if (state == null) yield break;
+                if (!paired && state.paired) support?.Record("peer_paired");
                 paired = state.paired;
                 connectionNotice = "";
                 if (paired) ClearQr();
@@ -441,6 +460,7 @@ namespace Spell.Client.Preflight
         bool Success(UnityWebRequest request, LimitedBody body, Job job)
         {
             if (!body.Rejected && request.result == UnityWebRequest.Result.Success && request.responseCode == 200) return true;
+            support?.Record(job == Job.Join && request.responseCode == 401 ? "invite_expired" : "request_failed");
             if (body.Rejected) status = "Odpoveď prekročila povolenú veľkosť.";
             else if (job == Job.Join && request.responseCode == 401)
             {
@@ -457,6 +477,8 @@ namespace Spell.Client.Preflight
 
         void ClearRoom()
         {
+            if (ticket != null) support?.Record("room_ended");
+            support?.ClearSeat();
             journal.End();
             playTerrainBytes = playTerrainRequests = 0;
             ClearQr();

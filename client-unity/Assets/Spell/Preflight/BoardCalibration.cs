@@ -48,6 +48,18 @@ namespace Spell.Client.Preflight
         }
 
         bool printedBoards;
+        SupportTrace support;
+        string reportedBoardState;
+        double nextBoardReport;
+
+        void ReportBoard(string state)
+        {
+            // Avoid sending tracking jitter on every camera frame.
+            if (state == reportedBoardState || Time.realtimeSinceStartupAsDouble < nextBoardReport) return;
+            reportedBoardState = state;
+            nextBoardReport = Time.realtimeSinceStartupAsDouble + 1;
+            support?.Record(state);
+        }
 
         public static XRReferenceImageLibrary LoadLibrary(bool printed) =>
             Resources.Load<XRReferenceImageLibrary>(printed ? "SpellBoards" : "SpellHandBoards");
@@ -61,11 +73,14 @@ namespace Spell.Client.Preflight
 #if UNITY_ANDROID && !UNITY_EDITOR
             online = GetComponent<OnlineArenaDownload>();
             printedBoards = printed;
+            support = GetComponent<SupportTrace>();
+            support?.Record(printed ? "board_print" : "board_hand");
             // Both sets share the inner pattern. Activate just one physical scale per session.
             var library = LoadLibrary(printed);
             var provider = XRGeneralSettings.Instance?.Manager?.activeLoader?.GetLoadedSubsystem<XRImageTrackingSubsystem>();
             if (library == null || library.count != 2 || provider == null)
             {
+                support?.Record("board_unavailable");
                 Status = "Na tomto zariadení chýba knižnica alebo podpora sledovania terčíkov.";
                 return;
             }
@@ -127,6 +142,7 @@ namespace Spell.Client.Preflight
             bool hasB = now - observedAt[1] <= ObservationLifetime;
             if (!hasA || !hasB)
             {
+                ReportBoard(hasA ? "board_a" : hasB ? "board_b" : "board_none");
                 fit = null;
                 midpoint.SetActive(false);
                 Status = hasA ? "Terčík A je zameraný. Zameraj B." : hasB
@@ -138,6 +154,7 @@ namespace Spell.Client.Preflight
                 new MarkerPoint(1, referenceB),
                 new MarkerPoint(0, centres[0]), new MarkerPoint(1, centres[1]), -MetricVector.UnitY,
                 1.0f, 0.12f, out fit);
+            ReportBoard(result == CalibrationStatus.Ready ? "board_ready" : "board_mismatch");
             midpoint.SetActive(result == CalibrationStatus.Ready);
             if (result == CalibrationStatus.Ready)
             {
@@ -164,6 +181,7 @@ namespace Spell.Client.Preflight
             hasNewFrame = false;
             if (midpoint != null)
             {
+                ReportBoard("board_lost");
                 midpoint.SetActive(false);
                 Status = "Lokálne sledovanie prerušené. Zameraj oba terčíky znova.";
             }

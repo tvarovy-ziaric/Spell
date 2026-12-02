@@ -13,6 +13,7 @@ namespace Spell.Client.Preflight
         ArenaSurface arena;
         string result = "Načítavam skúšobné ihrisko…";
         DeviceDiagnostics device;
+        SupportTrace support;
         DuelVisuals visuals;
         bool showVisualSettings;
         OnlineArenaDownload online;
@@ -23,6 +24,7 @@ namespace Spell.Client.Preflight
 
         IEnumerator Start()
         {
+            support = gameObject.AddComponent<SupportTrace>();
             device = gameObject.AddComponent<DeviceDiagnostics>();
             online = gameObject.AddComponent<OnlineArenaDownload>();
             visuals = gameObject.AddComponent<DuelVisuals>();
@@ -102,6 +104,16 @@ namespace Spell.Client.Preflight
             GUILayout.BeginArea(new Rect(12, 12, safe.width / scale - 24, safe.height / scale - 24), GUI.skin.box);
             scroll = GUILayout.BeginScrollView(scroll);
             GUILayout.Label("Spell · Hra pre dvoch", title);
+            if (device != null && !device.Running)
+            {
+                GUILayout.Label(device.Status, label);
+                if (!device.Busy && GUILayout.Button(device.ActionLabel, GUILayout.MinHeight(46)))
+                    device.Begin();
+            }
+            if (support != null)
+                GUILayout.Label(string.IsNullOrEmpty(support.DeviceCode)
+                    ? "Podporná diagnostika telefónu je nedostupná."
+                    : $"Telefón {support.DeviceCode} · základné udalosti sa odosielajú na herný server bez súradníc a obrazu.", label);
             online?.Draw(label, safe.width / scale - 24);
             GUILayout.Space(20);
             GUILayout.Label("Kontrola ihriska", label);
@@ -109,13 +121,13 @@ namespace Spell.Client.Preflight
             if (device != null)
             {
                 GUILayout.Space(12);
-                GUILayout.Label(device.Status, label);
+                if (device.Running) GUILayout.Label(device.Status, label);
                 device.DrawBoardChoice(label);
                 device.DrawFieldFixes(label);
                 if (device.Running && GUILayout.Button("Zobraziť kameru", GUILayout.MinHeight(46)))
                 { showCamera = true; visuals.SetCameraOpen(true); }
-                if (!device.Running && GUILayout.Button("Skontrolovať senzory", GUILayout.MinHeight(46)))
-                    device.Begin();
+                if (device.CanRequestLocation && GUILayout.Button("Povoliť presnú polohu", GUILayout.MinHeight(44)))
+                    device.RequestLocation();
             }
             if (GUILayout.Button("Nastavenia grafiky", GUILayout.MinHeight(44)))
                 showVisualSettings = !showVisualSettings;

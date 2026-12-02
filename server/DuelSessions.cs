@@ -1,6 +1,6 @@
 namespace Spell.Server;
 
-internal sealed record Admission(Seat Seat, string PresetId, DuelRules Rules);
+internal sealed record Admission(Seat Seat, string PresetId, DuelRules Rules, string SupportRoom);
 
 // Each arena is immutable and shared. Membership and invitations belong to one duel.
 internal sealed class DuelSessions(ArenaPackage arena, TimeProvider time)
@@ -12,6 +12,7 @@ internal sealed class DuelSessions(ArenaPackage arena, TimeProvider time)
         public readonly string PresetId = presetId;
         public readonly DuelRules Rules = rules;
         public readonly byte[]? Owner = owner;
+        public readonly string SupportRoom = Guid.NewGuid().ToString("N");
     }
 
     private readonly Dictionary<string, Room> rooms = new();
@@ -34,7 +35,7 @@ internal sealed class DuelSessions(ArenaPackage arena, TimeProvider time)
             }
             if (room.PresetId != (preset?.Id ?? DuelLobby.Preset) ||
                 !(room.Owner ?? Array.Empty<byte>()).SequenceEqual(owner ?? Array.Empty<byte>())) return null;
-            return room.Lobby.Create(key) is { } created ? (new Admission(created.Seat, room.PresetId, room.Rules), created.Invitation) : null;
+            return room.Lobby.Create(key) is { } created ? (new Admission(created.Seat, room.PresetId, room.Rules, room.SupportRoom), created.Invitation) : null;
         }
     }
 
@@ -46,7 +47,7 @@ internal sealed class DuelSessions(ArenaPackage arena, TimeProvider time)
             {
                 if (room.Lobby.Join(code, attempt) is not { } seat) continue;
                 room.LastActive = time.GetTimestamp();
-                return new Admission(seat, room.PresetId, room.Rules);
+                return new Admission(seat, room.PresetId, room.Rules, room.SupportRoom);
             }
             return null;
         }

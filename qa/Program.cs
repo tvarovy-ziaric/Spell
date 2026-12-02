@@ -10,6 +10,8 @@ using Spell.Protocol.V1;
 using Spell.Server;
 
 JournalChecks.Run();
+CameraReadinessChecks.Run();
+SupportQueueChecks.Run(Path.Combine(args[0], "../support-events-v1.txt"));
 AdminChecks.Run();
 var folder = args[0];
 ParticipantObservationChecks.Run();
